@@ -1,0 +1,83 @@
+# ─────────────────────────────────────────────────────────────────────
+# Python build artifacts
+# ─────────────────────────────────────────────────────────────────────
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ─────────────────────────────────────────────────────────────────────
+# Virtual envs / package managers
+# ─────────────────────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+.python-version
+.env.local
+.env.*.local
+!.env.example
+
+# ─────────────────────────────────────────────────────────────────────
+# OS / editor / dev tooling
+# ─────────────────────────────────────────────────────────────────────
+.DS_Store
+**/.DS_Store
+.vscode/
+.idea/
+.claude/
+*.swp
+*.swo
+*~
+~$*
+
+# ─────────────────────────────────────────────────────────────────────
+# Logs / runtime
+# ─────────────────────────────────────────────────────────────────────
+*.log
+logs/
+wandb/
+runs/
+tensorboard/
+.runtime/
+.runtime_short/
+**/.runtime_short/
+.rt/
+gpucore.*
+core
+core.*
+*.sock
+
+# ─────────────────────────────────────────────────────────────────────
+# Training data + run artifacts (machine-local; do not commit)
+# ─────────────────────────────────────────────────────────────────────
+# Anchor at repo root only — un-anchored ``data/`` matches any nested
+# ``data/`` directory, including the Python package ``thinkstream/data/``
+# (which silently swallowed thinkstream/data/schema.py during ``git add -A``).
+/data/*
+!/data/README.md
+# Safety belt: even if a future un-anchored rule sneaks back in, never
+# ignore the thinkstream package's data submodule.
+!thinkstream/data/
+!thinkstream/data/**
+thinkstream/data/**/__pycache__/
+thinkstream/data/**/*.py[cod]
+outputs/
+output/
+artifacts/
+results/raw/
+pretrained/
+checkpoints/
+ckpts/
+*.pt
+*.bin
+*.safetensors
+batch*_frames.tar.gz
+*.ckpt

@@ -1,0 +1,26 @@
+torch==2.8.0
+torchvision==0.23.0
+transformers==4.57.3
+deepspeed==0.17.1
+triton==3.4.0
+accelerate==1.12.0
+setuptools==80.9.0
+ray==2.55.1
+wandb==0.26.1
+datasets==4.8.5
+pandas==3.0.2
+pyarrow==24.0.0
+peft==0.19.1
+qwen-vl-utils==0.0.14
+vllm>=0.11.0
+torchcodec==0.7.0
+liger-kernel==0.7.0
+flashinfer-python==0.6.7
+# flash-attn is intentionally NOT listed here: it compiles against the already
+# installed torch, so in a clean environment it must be installed afterwards:
+#   pip install flash-attn==2.8.3 --no-build-isolation
+av==17.0.1
+# opencv-python-headless>=4.12 requires numpy>=2, while the vendored veRL
+# runtime (./verl) pins numpy<2.0.0. Stay below 4.12 so both resolve.
+opencv-python-headless>=4.8.0,<4.12
+pillow==12.1.1

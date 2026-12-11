@@ -1,0 +1,57 @@
+Watch-Think-Interact (WTI)
+Copyright (c) 2026 Ziheng Huang and Watch-Think-Interact Authors
+
+This product is released under the MIT License (see LICENSE), except for the
+vendored third-party component listed in section 1, which keeps its own
+license. This file records the upstream work that WTI includes or builds on.
+
+-------------------------------------------------------------------------------
+1. Vendored third-party code (distributed in this repository)
+-------------------------------------------------------------------------------
+
+veRL — https://github.com/volcengine/verl
+  Location : verl/
+  License  : Apache License 2.0 (verl/LICENSE)
+  Notice   : Copyright 2023-2024 Bytedance Ltd. and/or its affiliates
+             (verl/Notice.txt)
+  Status   : Modified. Every modified upstream file carries a
+             "Modified by Watch-Think-Interact authors, 2026." notice at its
+             top, and files added by the WTI authors inside verl/ carry their
+             own Apache-2.0 header. The full list of modified and added files
+             is in verl/CHANGES.md.
+
+-------------------------------------------------------------------------------
+2. Code bases WTI builds on
+-------------------------------------------------------------------------------
+
+ThinkStream — https://github.com/CASIA-IVA-Lab/ThinkStream
+  License  : MIT License, Copyright (c) 2026 CASIA-IVA-Lab (retained in
+             LICENSE)
+  Use      : The `thinkstream/` Python package and the THINKSTREAM_*
+             environment-variable prefix originate from this code base; WTI
+             extends it with the streaming agent protocol, masked trajectory
+             SFT, and the Stream-GDPO recipe.
+
+Qwen3-VL — https://github.com/QwenLM/Qwen3-VL
+  License  : Apache License 2.0 (see the upstream repository and model card)
+  Use      : Base vision-language model (Qwen3-VL-8B-Instruct) and its chat
+             template / processor conventions. No model weights are
+             distributed in this repository.
+
+-------------------------------------------------------------------------------
+3. Methods and interfaces WTI follows
+-------------------------------------------------------------------------------
+
+MemAgent — https://github.com/BytedTsinghua-SIA/MemAgent (arXiv:2507.02259)
+ReMemR1  — arXiv:2509.23040
+  Use      : The recurrent multi-action rollout interface in
+             verl/verl/recurrent/ (`sample_index` / `final_mask` batches,
+             `final_batch`, `reverse_indices`, `compute_1D_grpo_advantage`)
+             and the recurrent agent-loop design in
+             thinkstream/rl/streaming_agent_loop.py follow the recurrent
+             training interface introduced by MemAgent and extended by
+             ReMemR1. Please refer to the upstream projects for their license
+             terms.
+
+We thank the authors of all of the above projects for making their work
+publicly available.

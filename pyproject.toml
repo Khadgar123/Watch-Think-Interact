@@ -1,0 +1,177 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thinkstream"
+version = "0.1.0"
+description = "Watch-Think-Interact (AAAI-27): long-horizon multi-turn streaming video reasoning with masked trajectory SFT and Stream-GDPO reinforcement learning."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+keywords = [
+    "streaming-video",
+    "video-llm",
+    "multimodal",
+    "reinforcement-learning",
+    "agent",
+    "qwen-vl",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+# Core runtime deps. Versions tracked in requirements.txt for reproducible
+# training; pyproject ranges are kept loose so the package remains installable
+# in user environments that pin a different patch.
+dependencies = [
+    # PyTorch stack
+    "torch>=2.4.0",
+    "torchvision>=0.19.0",
+    # HuggingFace stack
+    "transformers>=4.50,<5.0",
+    "accelerate>=1.0.0",
+    "datasets>=2.16.0",
+    "peft>=0.10.0",
+    # Multimodal IO
+    "qwen-vl-utils>=0.0.10",
+    "pillow>=10.0.0",
+    "opencv-python-headless>=4.8.0,<4.12",  # >=4.12 needs numpy>=2; verl pins numpy<2
+    "av>=12.0.0",
+    # Data ops
+    "pandas>=2.0.0",
+    "pyarrow>=15.0.0",
+    "numpy>=1.24.0,<2.0.0",  # matches the vendored veRL runtime
+    # Logging / config / utilities
+    "pyyaml>=6.0",
+    "tqdm>=4.65.0",
+    "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+# GPU-specific kernels. Many require matching CUDA / PyTorch combos and ship
+# wheels from custom index URLs; users should consult upstream install docs.
+gpu = [
+    "flash-attn>=2.5.0",
+    "flashinfer-python>=0.1.0",
+    "liger-kernel>=0.4.0",
+    "torchcodec>=0.5.0",
+    "deepspeed>=0.14.0",
+    "triton>=2.3.0",
+]
+
+# RL training: verl trainer + Ray dispatch + wandb (vllm serves the
+# data-construction teacher; RL rollouts use the true-KV streaming backend).
+# The required customized verl source is vendored in ``./verl``. Install that
+# exact tree with ``pip install -e ./verl``; an upstream wheel is not equivalent.
+rl = [
+    "vllm>=0.11.0",
+    "ray>=2.40.0",
+    "wandb>=0.18.0",
+]
+
+# Development: lint / type-check / test.
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.23",
+    "pytest-cov>=4.0",
+    "ruff>=0.4.0",
+    "mypy>=1.8",
+    "pre-commit>=3.0",
+]
+
+# Combined: everything for full training + RL.
+all = [
+    "thinkstream[gpu]",
+    "thinkstream[rl]",
+    "thinkstream[dev]",
+]
+
+# Note: the distribution/import name stays ``thinkstream`` (inherited from the
+# upstream code base) so existing imports and THINKSTREAM_* variables keep
+# working. Training and data construction are launched through the shell entry points
+# under ``scripts/``; no console scripts are installed.
+
+[project.urls]
+Homepage = "https://github.com/Khadgar123/Watch-Think-Interact"
+Repository = "https://github.com/Khadgar123/Watch-Think-Interact"
+Paper = "https://arxiv.org/abs/2609.37035"
+
+# ─────────────────────────────────────────────────────────────────────
+# Package discovery
+# ─────────────────────────────────────────────────────────────────────
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["thinkstream*"]
+exclude = [
+    "tests*",
+    "scripts*",
+    "verl*",
+]
+
+# ─────────────────────────────────────────────────────────────────────
+# Tooling configuration
+# ─────────────────────────────────────────────────────────────────────
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+exclude = [
+    "verl/**",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",  # pycodestyle errors
+    "F",  # pyflakes
+    "I",  # isort
+    "W",  # pycodestyle warnings
+    "B",  # flake8-bugbear
+    "UP", # pyupgrade
+]
+ignore = [
+    "E501",  # line length handled by formatter
+    "B008",  # function call in default argument (FastAPI-style is fine)
+]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mypy]
+python_version = "3.10"
+warn_unused_ignores = true
+warn_redundant_casts = true
+ignore_missing_imports = true
+exclude = [
+    "verl/",
+    "build/",
+    "dist/",
+]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+markers = [
+    "asyncio: run an async test with pytest-asyncio",
+]
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--strict-config",
+    "--import-mode=importlib",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]
